@@ -1,0 +1,48 @@
+graph TB
+    subgraph User["用户层"]
+        Browser["浏览器"]
+    end
+
+    subgraph Streamlit["Streamlit 前端"]
+        MainPage["streamlit_app.py<br/>日志翻译主页面"]
+        AdminPage["pages/admin.py<br/>知识库管理后台"]
+    end
+
+    subgraph Core["核心模块 core/"]
+        VectorStore["vector_store.py<br/>ChromaDB 向量存储"]
+        APIClient["api_client.py<br/>DeepSeek API 调用"]
+        PromptBuilder["prompt_builder.py<br/>Prompt 构建"]
+    end
+
+    subgraph Data["数据层 data/"]
+        ChromaDB["chroma_db/<br/>向量持久化存储"]
+        KBJson["knowledge_base.json<br/>种子数据"]
+        RawLogs["raw_logs.txt<br/>示例日志"]
+    end
+
+    subgraph External["外部服务"]
+        DeepSeek["DeepSeek API<br/>LLM 翻译"]
+    end
+
+    Browser --> MainPage
+    Browser --> AdminPage
+
+    MainPage --> VectorStore
+    MainPage --> PromptBuilder
+    MainPage --> APIClient
+    MainPage --> RawLogs
+
+    AdminPage --> VectorStore
+
+    PromptBuilder --> APIClient
+
+    VectorStore --> ChromaDB
+    VectorStore --> KBJson
+
+    APIClient --> DeepSeek
+
+    style User fill:#e1f5fe
+    style Streamlit fill:#f3e5f5
+    style Core fill:#e8f5e9
+    style Data fill:#fff3e0
+    style External fill:#fce4ec

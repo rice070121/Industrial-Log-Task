@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>机床日志翻译</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { margin-bottom: 30px; color: #333; }
+        .panel { display: flex; gap: 20px; }
+        .input-section, .output-section { flex: 1; }
+        textarea { width: 100%; height: 400px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; resize: vertical; }
+        button { background: #007bff; color: white; padding: 12px 30px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .error { color: red; margin-top: 10px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        .kb-badge { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 12px; font-size: 13px; color: white; background: #28a745; }
+        .kb-badge.none { background: #6c757d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>机床日志翻译系统 <span style="font-size:14px;color:#888;">（RAG 增强）</span></h1>
+        <div class="panel">
+            <div class="input-section">
+                <label>原始日志（英文）</label>
+                <textarea id="input" placeholder="请输入需要翻译的机床日志..."></textarea>
+                <button id="translateBtn">翻译</button>
+                <div class="error" id="error"></div>
+            </div>
+            <div class="output-section">
+                <label>翻译结果（中文）</label>
+                <textarea id="output" readonly placeholder="翻译结果将显示在这里..."></textarea>
+                <span class="kb-badge none" id="kbBadge" style="display:none;"></span>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('translateBtn').addEventListener('click', async function() {
+            const input = document.getElementById('input').value;
+            const output = document.getElementById('output');
+            const error = document.getElementById('error');
+            const badge = document.getElementById('kbBadge');
+            const btn = this;
+
+            if (!input.trim()) {
+                error.textContent = '请输入日志内容';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '翻译中...';
+            error.textContent = '';
+            output.value = '';
+            badge.style.display = 'none';
+
+            try {
+                const response = await fetch('/translate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ logs: input })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    output.value = data.translation;
+                    if (data.kb_matches > 0) {
+                        badge.textContent = '知识库匹配: ' + data.kb_matches + ' 条';
+                        badge.className = 'kb-badge';
+                    } else {
+                        badge.textContent = '未匹配到知识库记录';
+                        badge.className = 'kb-badge none';
+                    }
+                    badge.style.display = 'inline-block';
+                } else {
+                    error.textContent = '翻译失败: ' + data.error;
+                }
+            } catch (e) {
+                error.textContent = '请求失败: ' + e.message;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '翻译';
+            }
+        });
+    </script>
+</body>
+</html>

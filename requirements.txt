@@ -1,0 +1,7 @@
+streamlit
+chromadb
+sentence-transformers
+python-dotenv
+flask
+flask-cors
+requests

@@ -1,0 +1,10 @@
+ERR_001: temp_high_98C; [STAT: RED]; Line_A2
+ERR_002: vibration_abnormal_5.2Hz; [STAT: YELLOW]; Line_B1
+ERR_003: pressure_low_45PSI; [STAT: RED]; Line_A3
+WARN_004: coolant_level_low_15%; [STAT: YELLOW]; Line_C2
+ERR_005: spindle_overload_120%; [STAT: RED]; Line_A2
+INFO_006: maintenance_due_500h; [STAT: GREEN]; Line_B3
+ERR_007: tool_wear_detected_85%; [STAT: YELLOW]; Line_A1
+ERR_008: motor_current_spike_22A; [STAT: RED]; Line_C1
+WARN_009: oil_temp_rising_75C; [STAT: YELLOW]; Line_B2
+ERR_010: emergency_stop_triggered; [STAT: RED]; Line_A2

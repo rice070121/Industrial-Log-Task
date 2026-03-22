@@ -1,0 +1,84 @@
+{
+  "knowledge_base": [
+    {
+      "error_code": "ERR_001",
+      "keywords": ["temp_high", "温度过高", "temperature", "98C"],
+      "phenomenon": "设备温度超过安全阈值（98°C）",
+      "solution": "1. 立即停机降温 2. 检查冷却系统是否正常运行 3. 清理散热通道和风扇滤网",
+      "severity": "RED",
+      "line": "Line_A2"
+    },
+    {
+      "error_code": "ERR_002",
+      "keywords": ["vibration_abnormal", "振动异常", "vibration", "5.2Hz"],
+      "phenomenon": "设备振动频率异常（5.2Hz）",
+      "solution": "1. 检查主轴轴承磨损情况 2. 确认工件装夹是否松动 3. 校准动平衡",
+      "severity": "YELLOW",
+      "line": "Line_B1"
+    },
+    {
+      "error_code": "ERR_003",
+      "keywords": ["pressure_low", "压力过低", "pressure", "45PSI"],
+      "phenomenon": "系统压力低于安全值（45PSI）",
+      "solution": "1. 检查液压管路是否泄漏 2. 检查液压泵工作状态 3. 补充液压油至标准液位",
+      "severity": "RED",
+      "line": "Line_A3"
+    },
+    {
+      "error_code": "WARN_004",
+      "keywords": ["coolant_level_low", "冷却液不足", "coolant", "15%"],
+      "phenomenon": "冷却液液位过低（15%）",
+      "solution": "1. 及时补充冷却液 2. 检查冷却液循环管路是否堵塞 3. 检查是否存在泄漏点",
+      "severity": "YELLOW",
+      "line": "Line_C2"
+    },
+    {
+      "error_code": "ERR_005",
+      "keywords": ["spindle_overload", "主轴过载", "spindle", "overload", "120%"],
+      "phenomenon": "主轴负载超标（120%）",
+      "solution": "1. 降低切削参数（进给速度/切深） 2. 检查刀具是否钝化 3. 确认加工程序参数是否合理",
+      "severity": "RED",
+      "line": "Line_A2"
+    },
+    {
+      "error_code": "INFO_006",
+      "keywords": ["maintenance_due", "定期保养", "maintenance", "500h"],
+      "phenomenon": "设备运行达500小时，需进行定期保养",
+      "solution": "1. 更换润滑油和滤芯 2. 检查各轴丝杠和导轨磨损 3. 校准各轴精度 4. 清洁电气柜",
+      "severity": "GREEN",
+      "line": "Line_B3"
+    },
+    {
+      "error_code": "ERR_007",
+      "keywords": ["tool_wear", "刀具磨损", "tool", "wear", "85%"],
+      "phenomenon": "刀具磨损达85%",
+      "solution": "1. 立即更换刀具 2. 检查刀具寿命管理设置 3. 测量已加工工件尺寸确认精度",
+      "severity": "YELLOW",
+      "line": "Line_A1"
+    },
+    {
+      "error_code": "ERR_008",
+      "keywords": ["motor_current_spike", "电机电流尖峰", "motor", "current", "22A"],
+      "phenomenon": "驱动电机电流异常飙升（22A）",
+      "solution": "1. 检查电机绝缘和接线 2. 检查机械传动是否卡滞 3. 测量电源电压是否稳定",
+      "severity": "RED",
+      "line": "Line_C1"
+    },
+    {
+      "error_code": "WARN_009",
+      "keywords": ["oil_temp_rising", "油温升高", "oil", "temperature", "75C"],
+      "phenomenon": "液压油温度持续升高（75°C）",
+      "solution": "1. 检查油冷却器是否正常工作 2. 确认液压油量是否充足 3. 检查系统是否存在内泄漏",
+      "severity": "YELLOW",
+      "line": "Line_B2"
+    },
+    {
+      "error_code": "ERR_010",
+      "keywords": ["emergency_stop", "急停", "emergency", "stop"],
+      "phenomenon": "设备触发紧急停机",
+      "solution": "1. 确认现场人员安全 2. 排查急停触发原因（过载/碰撞/手动） 3. 复位前全面检查设备状态",
+      "severity": "RED",
+      "line": "Line_A2"
+    }
+  ]
+}

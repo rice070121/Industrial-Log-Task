@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python src/translator.py)",
+      "Bash(pip install:*)",
+      "Bash(python app.py)",
+      "Bash(python test_connection.py)",
+      "Bash(curl:*)",
+      "Bash(set HTTP_PROXY=http://127.0.0.1:7890)",
+      "Bash(set HTTPS_PROXY=http://127.0.0.1:7890)",
+      "Bash(python test_urllib.py)",
+      "Bash(python test_curl.py)",
+      "Bash(python test_pycurl.py)",
+      "Bash(python test_api.py)",
+      "Bash(python test_real.py)"
+    ]
+  }
+}
